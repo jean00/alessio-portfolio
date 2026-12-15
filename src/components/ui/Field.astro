@@ -1,0 +1,29 @@
+---
+interface Props {
+  label: string;
+  placeholder?: string;
+  type: 'name' | 'email' | 'message';
+}
+const { label, placeholder, type } = Astro.props;
+const styles =
+  'w-full min-w-0 rounded-lg border border-input bg-white px-4 py-3 text-body font-normal text-heading placeholder:text-muted';
+---
+
+<label
+  class:list={[
+    'grid gap-1.25 text-sm/5 font-bold text-heading',
+    { 'col-span-full': type === 'message' },
+  ]}
+>
+  {label}
+  {type === 'message' ? (
+    <textarea class:list={[styles, 'min-h-33 resize-y']} placeholder={placeholder}></textarea>
+  ) : (
+    <input
+      class:list={[styles, 'h-control']}
+      type={type === 'email' ? 'email' : 'text'}
+      autocomplete={type}
+      placeholder={placeholder}
+    />
+  )}
+</label>

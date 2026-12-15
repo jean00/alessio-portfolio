@@ -1,0 +1,20 @@
+---
+type Props = { href: string; disabled?: never } | { href?: never; disabled: boolean };
+const { href, disabled } = Astro.props;
+const styles =
+  'inline-grid min-h-control place-items-center rounded-xl bg-primary px-6 py-3 text-lg/6 font-bold text-background focus-visible:outline-heading';
+---
+
+{href ? (
+  <a class:list={[styles, 'min-w-44 hover:bg-primary-hover']} href={href}>
+    <slot />
+  </a>
+) : (
+  <button
+    class:list={[styles, 'min-w-45 disabled:cursor-not-allowed enabled:hover:bg-primary-hover']}
+    type="button"
+    disabled={disabled}
+  >
+    <slot />
+  </button>
+)}

@@ -1,0 +1,25 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource/playfair-display/latin-700.css';
+import '@fontsource/roboto-mono/latin-700.css';
+import '../styles/global.css';
+import type { Settings } from '../lib/content';
+
+interface Props {
+  settings: Settings;
+}
+const { settings } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="motion-safe:scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={settings.description} />
+    <title>{settings.title || settings.brand}</title>
+  </head>
+  <body id="top" class="bg-background font-sans text-body text-foreground">
+    <slot />
+  </body>
+</html>

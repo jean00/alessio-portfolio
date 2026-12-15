@@ -1,0 +1,70 @@
+@import 'tailwindcss' source(none);
+@source "../components";
+@source "../layouts";
+@source "../pages";
+
+@theme {
+  --color-background: #fff6f0;
+  --color-foreground: #43362e;
+  --color-heading: #241b17;
+  --color-muted: #59524d;
+  --color-card: #fffcf9;
+  --color-secondary: #f2e2d5;
+  --color-portrait: #e8cdb9;
+  --color-border: #dfcab9;
+  --color-input: #bdbdbd;
+  --color-inverse: #3b2219;
+  --color-inverse-foreground: #fff8f0;
+  --color-accent: #8d3a1d;
+  --color-accent-light: #f0c6ac;
+  --color-primary: #632504;
+  --color-primary-hover: #451a03;
+  --font-sans: 'DM Sans Variable', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'Roboto Mono', monospace;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.5294;
+  --text-display: clamp(2.5rem, 5.6vw, 4.6875rem);
+  --text-display--line-height: 1.04;
+  --text-editorial: clamp(2rem, 3.5vw, 2.6875rem);
+  --text-editorial--line-height: 1.163;
+  --tracking-title: -0.55px;
+  --tracking-label: 1.4px;
+  --spacing-gutter: clamp(20px, 5vw, 120px);
+  --spacing-section: clamp(36px, 5vw, 58px);
+  --spacing-band: clamp(36px, 4vw, 52px);
+  --spacing-control: 56px;
+  --animate-enter: enter 630ms 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
+@custom-variant wide (@media (width > 48rem));
+
+@utility shell {
+  @apply mx-auto max-w-[1200px];
+  width: calc(100% - 2 * var(--spacing-gutter));
+}
+
+@layer base {
+  :focus-visible {
+    @apply outline-3 outline-current outline-offset-4;
+  }
+  h1,
+  h2 {
+    @apply font-serif font-bold tracking-title text-heading;
+  }
+  h1 {
+    @apply text-display;
+  }
+  h2 {
+    @apply text-editorial;
+  }
+  h3 {
+    @apply text-lg/6 font-bold text-heading;
+  }
+}

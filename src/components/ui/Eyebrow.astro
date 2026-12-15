@@ -1,0 +1,15 @@
+---
+interface Props {
+  inverse?: boolean;
+}
+const { inverse = false } = Astro.props;
+---
+
+<p
+  class:list={[
+    'whitespace-pre-wrap text-xs/4.5 font-bold tracking-label',
+    inverse ? 'text-accent-light' : 'text-accent',
+  ]}
+>
+  <slot />
+</p>

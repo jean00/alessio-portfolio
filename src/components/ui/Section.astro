@@ -1,0 +1,19 @@
+---
+interface Props {
+  id: string;
+  tone?: 'default' | 'secondary' | 'inverse';
+  class?: string;
+}
+const { id, tone = 'default', class: layout } = Astro.props;
+const variants = {
+  default: 'py-section wide:min-h-[75vh]',
+  secondary: 'bg-secondary py-band wide:min-h-[75vh]',
+  inverse: 'bg-inverse py-band text-inverse-foreground wide:min-h-[min(55vh,30rem)]',
+};
+---
+
+<section id={id} class:list={['content-center', variants[tone]]}>
+  <div class:list={['shell grid', layout]}>
+    <slot />
+  </div>
+</section>

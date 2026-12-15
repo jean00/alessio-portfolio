@@ -1,0 +1,22 @@
+---
+import LessonCard from './LessonCard.astro';
+import Section from './ui/Section.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+import type { Landing, Pillar } from '../lib/content';
+interface Props {
+  intro: Landing['pillarsIntro'];
+  pillars: Pillar[];
+}
+const { intro, pillars } = Astro.props;
+---
+
+<Section id="lessons" class="gap-2.5">
+  <Eyebrow>{intro.label}</Eyebrow>
+  <h2 class="max-w-200">{intro.title}</h2>
+  <p class="max-w-165">{intro.intro}</p>
+  <div class="mt-3.75 grid grid-cols-1 gap-5 min-[56.01rem]:grid-cols-3">
+    {pillars.map((pillar, index) => (
+      <LessonCard pillar={pillar} number={String(index + 1).padStart(2, '0')} />
+    ))}
+  </div>
+</Section>

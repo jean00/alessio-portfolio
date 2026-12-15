@@ -1,0 +1,32 @@
+---
+import type { Landing } from '../lib/content';
+import Section from './ui/Section.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+import Button from './ui/Button.astro';
+import Field from './ui/Field.astro';
+interface Props {
+  contact: Landing['contact'];
+}
+const { contact } = Astro.props;
+---
+
+<Section id="contact" class="grid-cols-1 gap-5 wide:grid-cols-[360fr_744fr] wide:gap-[8%]">
+  <div class="grid content-start gap-2.5">
+    <Eyebrow>{contact.label}</Eyebrow>
+    <h2>{contact.title}</h2>
+    <p>{contact.intro}</p>
+  </div>
+  <div
+    class="grid grid-cols-1 gap-4 min-[32.01rem]:grid-cols-2"
+    role="group"
+    aria-label={contact.formLabel}
+  >
+    <Field type="name" {...contact.name} />
+    <Field type="email" {...contact.email} />
+    <Field type="message" {...contact.message} />
+    <div class="col-span-full">
+      <Button disabled>{contact.submit}</Button>
+      <p class="mt-2 text-[0.8125rem]/[1.462]">{contact.note}</p>
+    </div>
+  </div>
+</Section>

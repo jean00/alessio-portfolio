@@ -1,0 +1,32 @@
+---
+import type { Settings } from '../lib/content';
+interface Props {
+  settings: Settings;
+}
+const { settings } = Astro.props;
+---
+
+<header class="shell flex flex-col items-center justify-between gap-2.5 border-b border-border py-5.25 text-heading min-[50.01rem]:flex-row">
+  <a
+    class="font-bold leading-6 tracking-label hover:underline hover:underline-offset-3"
+    href="#top"
+  >
+    {settings.brand}
+  </a>
+  <nav
+    class="grid w-full max-w-125 grid-cols-[auto_auto] flex-wrap items-center justify-around gap-2.5 min-[28.01rem]:flex min-[28.01rem]:justify-between"
+    aria-label={settings.navLabel}
+  >
+    {settings.nav.map(({ target, label }, index) => (
+      <a
+        class="justify-self-start text-base/5.25 font-medium text-muted hover:underline hover:underline-offset-3"
+        href={`#${target}`}
+      >
+        <span class="block text-right text-[10px]/4" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>

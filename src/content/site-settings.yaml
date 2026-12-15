@@ -1,0 +1,26 @@
+brand: Antonio Davinci
+title: Antonio Davinci | Guitar lessons
+description: "Guitar lessons with Antonio Davinci: music theory, technique and production. Explore recordings and performances."
+navLabel: Main
+nav:
+  - label: About me
+    target: about
+  - label: Guitar lessons
+    target: lessons
+  - label: My works
+    target: works
+  - label: Contact me
+    target: contact
+social:
+  - name: Instagram
+    icon: /images/social/instagram.svg
+  - name: YouTube
+    icon: /images/social/youtube.svg
+  - name: Spotify
+    icon: /images/social/spotify.svg
+privacy:
+  label: Privacy Policy
+cookies:
+  label: Cookie Policy
+back: Back to the top
+arrow: /images/footer/up.svg

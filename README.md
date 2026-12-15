@@ -1,46 +1,22 @@
-# Astro Starter Kit: Basics
+# Antonio Davinci — Guitar lessons
 
-```sh
-npm create astro@latest -- --template basics
-```
+Static Astro portfolio based on the [desktop design](https://www.figma.com/design/UNJ7CqMa5TK72AZchyirv7/Portfolio-Alessio?node-id=185-368).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Use Node.js 22.23.4 or later. Run `npm ci`, then `npm run dev -- --background`.
+Open [the portfolio](http://127.0.0.1:4321/) or [Keystatic](http://127.0.0.1:4321/keystatic).
+Run `npm run astro check` for TypeScript diagnostics and `npm run build` to generate `dist/`.
+Run `npm run format` to apply Prettier or `npm run format:check` to check formatting without writing files.
 
-## 🚀 Project Structure
+The homepage in [index.astro](src/pages/index.astro) combines [components](src/components/) inside [BaseLayout](src/layouts/BaseLayout.astro). Tailwind CSS 4 runs through its Vite plugin. Edit semantic `@theme` tokens in [global.css](src/styles/global.css) and reuse the [Astro UI primitives](src/components/ui/) for sections, labels, actions and form fields. The public page needs no React runtime. Fonts and Figma assets are served locally.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Editing content
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+Keep the dev server on loopback. The local dashboard writes directly to this checkout without a login.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- **Site settings**: brand, SEO, navigation, footer, social profiles and policies. An HTTPS policy link takes priority over inline text.
+- **Landing page**: edit the hero, biography, topics, section headings and enquiry copy. Separate biography paragraphs with a blank line. The form remains a preview and does not transmit data.
+- **Teaching pillars** and **Showcase**: add, edit or remove cards. Lower display orders appear first within each group. Video links are optional; without a URL the preview stays static.
 
-## 🧞 Commands
+Click **Save**, then refresh the portfolio. Changes are stored in [src/content](src/content/) and [public/images](public/images/). Include both in version control and rebuild to publish updates.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Only development loads the local editor and API. The static build contains neither. For a hosted dashboard on Vercel, configure a GitHub App, server-side environment variables and an Astro Vercel adapter, switch storage in [keystatic.config.ts](keystatic.config.ts) and enable the integrations in production in [astro.config.mjs](astro.config.mjs). Never enable local storage on a public server.

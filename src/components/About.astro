@@ -1,0 +1,33 @@
+---
+import type { Landing } from '../lib/content';
+import Section from './ui/Section.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+interface Props {
+  about: Landing['about'];
+}
+const { about } = Astro.props;
+---
+
+<Section
+  id="about"
+  tone="inverse"
+  class="grid-cols-1 gap-5 wide:grid-cols-[402fr_678fr] wide:gap-[10%]"
+>
+  <div class="grid content-start gap-2.5">
+    <Eyebrow inverse>{about.label}</Eyebrow>
+    <h2 class="text-inherit">{about.title}</h2>
+    {about.quote && <blockquote class="text-accent-light italic">{about.quote}</blockquote>}
+  </div>
+  <div class="grid content-start gap-3.25">
+    {about.bio.split(/\n\s*\n/).map((paragraph) => (
+      <p class="whitespace-pre-line">{paragraph}</p>
+    ))}
+    {about.topics.length > 0 && (
+      <ul class="flex flex-wrap gap-2.5">
+        {about.topics.map((topic) => (
+          <li class="rounded-full border border-accent-light px-3 py-1">{topic}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Section>

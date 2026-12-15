@@ -1,0 +1,54 @@
+---
+import type { Settings } from '../lib/content';
+interface Props {
+  settings: Settings;
+}
+const { settings } = Astro.props;
+---
+
+<footer class="bg-inverse text-white">
+  <div class="shell flex flex-col items-center justify-between gap-5 py-7 text-center min-[52.01rem]:flex-row">
+    <div class="flex items-center gap-6">
+      {settings.social.map(({ url, name, icon }) => {
+        const Social = url ? 'a' : 'span';
+        return (
+          <Social href={url || undefined}>
+            {icon ? <img src={icon} width="48" height="48" alt={name} /> : name}
+          </Social>
+        );
+      })}
+    </div>
+    <div class="font-mono text-sm/[1.57] font-bold">
+      {settings.location && <p>{settings.location}</p>}
+      {settings.copyright && <p>{settings.copyright}</p>}
+      <div class="flex flex-wrap items-center justify-center gap-[1ch]">
+        {[settings.privacy, settings.cookies].map(({ url, label, content }, index) => (
+          <>
+            {index === 1 && <span aria-hidden="true">|</span>}
+            {url ? (
+              <a class="hover:text-accent-light" href={url}>
+                {label}
+              </a>
+            ) : content ? (
+              <details>
+                <summary class="cursor-pointer">{label}</summary>
+                <p class="max-w-[60ch] text-left font-sans text-body font-normal whitespace-pre-line">
+                  {content}
+                </p>
+              </details>
+            ) : (
+              <span>{label}</span>
+            )}
+          </>
+        ))}
+      </div>
+    </div>
+    <a
+      class="flex items-center text-2xl/6 font-bold underline underline-offset-4 hover:text-accent-light"
+      href="#top"
+    >
+      {settings.back}
+      {settings.arrow && <img src={settings.arrow} width="42" height="40" alt="" />}
+    </a>
+  </div>
+</footer>

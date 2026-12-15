@@ -1,11 +1,25 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Lessons from '../components/Lessons.astro';
+import Works from '../components/Works.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { readContent } from '../lib/content';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const { settings, landing, pillars, showcase } = await readContent();
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout settings={settings}>
+  <Header settings={settings} />
+  <main>
+    <Hero hero={landing.hero} />
+    <About about={landing.about} />
+    <Lessons intro={landing.pillarsIntro} pillars={pillars} />
+    <Works works={landing.works} showcase={showcase} />
+    <Contact contact={landing.contact} />
+  </main>
+  <Footer settings={settings} />
+</BaseLayout>
