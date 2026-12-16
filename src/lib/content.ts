@@ -6,6 +6,11 @@ export type Landing = Entry<typeof keystaticConfig.singletons.landingPage>;
 export type Pillar = Entry<typeof keystaticConfig.collections.pillars>;
 export type Showcase = Entry<typeof keystaticConfig.collections.showcase>;
 
+/** Keystatic stores image paths relative to the site root, without the deployment base. */
+export function imageUrl(path: string) {
+  return import.meta.env.BASE_URL.replace(/\/$/, '') + path;
+}
+
 /** Give entries with equal positions a stable order across filesystems. */
 function ordered<T extends { order: number }>(items: { slug: string; entry: T }[]) {
   return items

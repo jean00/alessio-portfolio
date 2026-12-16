@@ -1,5 +1,5 @@
 ---
-import type { Landing, Showcase } from '../lib/content';
+import { imageUrl, type Landing, type Showcase } from '../lib/content';
 import Section from './ui/Section.astro';
 import Eyebrow from './ui/Eyebrow.astro';
 interface Props {
@@ -39,7 +39,7 @@ const groups = [
                       'w-full object-cover',
                       group.covers ? 'aspect-square' : 'aspect-video',
                     ]}
-                    src={item.image}
+                    src={imageUrl(item.image)}
                     alt={item.alt || item.title}
                     loading="lazy"
                   />

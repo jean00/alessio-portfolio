@@ -1,5 +1,5 @@
 ---
-import type { Pillar } from '../lib/content';
+import { imageUrl, type Pillar } from '../lib/content';
 interface Props {
   number: string;
   pillar: Pillar;
@@ -8,7 +8,9 @@ const { number, pillar } = Astro.props;
 ---
 
 <article class="grid min-h-[227px] min-w-0 content-start gap-2.5 rounded-[10px] border border-border bg-card px-5.5 py-5 text-base/6">
-  {pillar.image && <img src={pillar.image} alt={pillar.alt || pillar.title} loading="lazy" />}
+  {pillar.image && (
+    <img src={imageUrl(pillar.image)} alt={pillar.alt || pillar.title} loading="lazy" />
+  )}
   <h3 class="flex items-center gap-2.5 text-[1.4375rem]/[1.26]">
     <span class="w-6 text-[0.6875rem] tracking-label text-accent">{number}</span>
     {pillar.title}

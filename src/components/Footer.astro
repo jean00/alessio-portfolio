@@ -1,5 +1,5 @@
 ---
-import type { Settings } from '../lib/content';
+import { imageUrl, type Settings } from '../lib/content';
 interface Props {
   settings: Settings;
 }
@@ -13,7 +13,7 @@ const { settings } = Astro.props;
         const Social = url ? 'a' : 'span';
         return (
           <Social href={url || undefined}>
-            {icon ? <img src={icon} width="48" height="48" alt={name} /> : name}
+            {icon ? <img src={imageUrl(icon)} width="48" height="48" alt={name} /> : name}
           </Social>
         );
       })}
@@ -48,7 +48,7 @@ const { settings } = Astro.props;
       href="#top"
     >
       {settings.back}
-      {settings.arrow && <img src={settings.arrow} width="42" height="40" alt="" />}
+      {settings.arrow && <img src={imageUrl(settings.arrow)} width="42" height="40" alt="" />}
     </a>
   </div>
 </footer>

@@ -1,5 +1,5 @@
 ---
-import type { Landing } from '../lib/content';
+import { imageUrl, type Landing } from '../lib/content';
 import Button from './ui/Button.astro';
 import Eyebrow from './ui/Eyebrow.astro';
 interface Props {
@@ -24,7 +24,7 @@ const { hero } = Astro.props;
     {hero.image && (
       <img
         class="absolute top-[1.61%] left-[17.9%] h-[118.62%] w-[64.2%] object-cover"
-        src={hero.image}
+        src={imageUrl(hero.image)}
         alt={hero.alt}
         loading="eager"
         fetchpriority="high"
