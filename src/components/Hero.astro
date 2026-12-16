@@ -12,7 +12,7 @@ const { hero } = Astro.props;
   <div class="grid content-start justify-items-start gap-4.75">
     <Eyebrow>{hero.eyebrow}</Eyebrow>
     <h1 class="whitespace-pre-line">{hero.title}</h1>
-    <p class="max-w-105 text-[1.3125rem]/[1.476]">{hero.subtitle}</p>
+    <p class="max-w-105 text-xl/8">{hero.subtitle}</p>
     <Button href={`#${hero.target}`}>{hero.cta}</Button>
     {hero.secondary && (
       <a class="underline" href={`#${hero.secondaryTarget}`}>

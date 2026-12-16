@@ -17,7 +17,7 @@ const { contact } = Astro.props;
     <p>{contact.intro}</p>
   </div>
   <div
-    class="grid grid-cols-1 gap-4 min-[32.01rem]:grid-cols-2"
+    class="grid grid-cols-1 gap-4 fields:grid-cols-2"
     role="group"
     aria-label={contact.formLabel}
   >
@@ -26,7 +26,7 @@ const { contact } = Astro.props;
     <Field type="message" {...contact.message} />
     <div class="col-span-full">
       <Button disabled>{contact.submit}</Button>
-      <p class="mt-2 text-[0.8125rem]/[1.462]">{contact.note}</p>
+      <p class="mt-2 text-sm/5">{contact.note}</p>
     </div>
   </div>
 </Section>
