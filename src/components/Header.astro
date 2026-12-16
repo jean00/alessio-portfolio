@@ -1,32 +1,118 @@
 ---
-import type { Settings } from '../lib/content';
+import type { Landing, Settings } from '../lib/content';
+import Button from './ui/Button.astro';
 interface Props {
   settings: Settings;
+  hero: Pick<Landing['hero'], 'cta' | 'target'>;
 }
-const { settings } = Astro.props;
+const { settings, hero } = Astro.props;
+const links = settings.nav.map(({ target, label }, index) => ({
+  href: `#${target}`,
+  label,
+  number: String(index + 1).padStart(2, '0'),
+}));
 ---
 
-<header class="shell flex flex-col items-center justify-between gap-2.5 border-b border-border py-5.25 text-heading min-[50.01rem]:flex-row">
-  <a
-    class="font-bold leading-6 tracking-label hover:underline hover:underline-offset-3"
-    href="#top"
-  >
-    {settings.brand}
-  </a>
-  <nav
-    class="grid w-full max-w-125 grid-cols-[auto_auto] flex-wrap items-center justify-around gap-2.5 min-[28.01rem]:flex min-[28.01rem]:justify-between"
-    aria-label={settings.navLabel}
-  >
-    {settings.nav.map(({ target, label }, index) => (
-      <a
-        class="justify-self-start text-base/5.25 font-medium text-muted hover:underline hover:underline-offset-3"
-        href={`#${target}`}
-      >
-        <span class="block text-right text-[10px]/4" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        {label}
-      </a>
-    ))}
-  </nav>
+<header class="sticky top-0 z-50 bg-background">
+  <div class="shell flex h-16 items-center justify-between gap-2.5 border-b border-border text-heading min-[50.01rem]:h-auto min-[50.01rem]:py-5.25">
+    <a
+      class="font-bold leading-6 tracking-label hover:underline hover:underline-offset-3"
+      href="#top"
+    >
+      {settings.brand}
+    </a>
+    <button
+      id="open-menu"
+      type="button"
+      aria-label="Open menu"
+      aria-controls="mobile-menu"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      class="grid size-11 shrink-0 cursor-pointer place-items-center min-[50.01rem]:hidden"
+    >
+      <span
+        aria-hidden="true"
+        class="h-4 w-6 border-y-2 before:mt-[5px] before:block before:border-t-2"
+      ></span>
+    </button>
+    <nav
+      class="hidden w-full max-w-125 flex-wrap items-center justify-between gap-2.5 min-[50.01rem]:flex"
+      aria-label={settings.navLabel}
+    >
+      {links.map(({ href, label, number }) => (
+        <a
+          class="justify-self-start text-base/5.25 font-medium text-muted hover:underline hover:underline-offset-3"
+          href={href}
+        >
+          <span class="block text-right text-[10px]/4" aria-hidden="true">
+            {number}
+          </span>
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
 </header>
+
+<dialog
+  id="mobile-menu"
+  aria-label={settings.navLabel}
+  class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[85vw] max-w-90 translate-x-full overflow-y-auto overscroll-contain bg-background text-heading backdrop:bg-inverse/50 open:translate-x-0 motion-safe:transition-[translate,display,overlay] motion-safe:transition-discrete motion-safe:duration-250 motion-safe:ease-out starting:open:translate-x-full"
+>
+  <div class="flex min-h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <button
+      type="button"
+      aria-label="Close menu"
+      class="my-2.5 grid size-11 shrink-0 cursor-pointer place-items-center self-end"
+    >
+      <span
+        aria-hidden="true"
+        class="grid w-6 rotate-45 before:col-start-1 before:row-start-1 before:border-t-2 after:col-start-1 after:row-start-1 after:rotate-90 after:border-t-2"
+      ></span>
+    </button>
+    <nav class="mb-auto pt-5 pb-10" aria-label={settings.navLabel}>
+      {links.map(({ href, label, number }) => (
+        <a
+          href={href}
+          class="flex items-baseline gap-4 border-b border-border py-5 font-serif text-2xl font-bold hover:text-accent"
+        >
+          <span class="font-sans text-xs tracking-label text-accent" aria-hidden="true">
+            {number}
+          </span>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <Button href={`#${hero.target}`}>{hero.cta}</Button>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
+  const trigger = document.querySelector<HTMLButtonElement>('#open-menu')!;
+
+  trigger.addEventListener('click', () => {
+    menu.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+
+  menu.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+  menu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      menu.close();
+    }
+  });
+  menu.addEventListener('click', (event) => {
+    if (
+      event.target === menu ||
+      (event.target instanceof Element && event.target.closest('a, button'))
+    ) {
+      menu.close();
+    }
+  });
+
+  matchMedia('(min-width: 50.01rem)').addEventListener('change', (event) => {
+    if (event.matches && menu.open) menu.close();
+  });
+</script>

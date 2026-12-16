@@ -13,7 +13,7 @@ const { settings, landing, pillars, showcase } = await readContent();
 ---
 
 <BaseLayout settings={settings}>
-  <Header settings={settings} />
+  <Header settings={settings} hero={landing.hero} />
   <main>
     <Hero hero={landing.hero} />
     <About about={landing.about} />
