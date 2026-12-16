@@ -7,29 +7,43 @@ hero:
   cta: Enquire
   target: contact
   secondaryTarget: about
-  image: /images/hero/antonio.webp
   image: /images/hero/hero/image.webp
   alt: Antonio Davinci
 about:
-  label: 01  /  ABOUT ME
+  label: ABOUT ME
   title: Connecting knowledge with expression.
-  bio: |-
-    I’m Antonio Davinci. I help guitarists connect what they know with what they hear—bringing theory, technique and expression together. I currently work for El-Diablo Studio.
+  bio: >-
+    I’m Antonio Davinci. I help guitarists connect what they know with what they
+    hear—bringing theory, technique and expression together. I currently work
+    for El-Diablo Studio.
 
-    If you feel stuck between knowing the shapes and understanding the music, we’ll work towards clearer, more confident playing.
 
-    Tell me what you can play, what you’d like to learn and when you’re free. Ask about lesson format, rates and current availability before deciding whether to book.
+    If you feel stuck between knowing the shapes and understanding the music,
+    we’ll work towards clearer, more confident playing.
+
+
+    Tell me what you can play, what you’d like to learn and when you’re free.
+    Ask about lesson format, rates and current availability before deciding
+    whether to book.
   topics: []
 pillarsIntro:
-  title: "From theory to the fretboard: building your musical vocabulary."
-  intro: My lessons are about helping you develop real fluency on the guitar. Whether you're stuck between technique and theory, or you've got the chops but lack the connection to what you're playing, we'll work together to build clarity.
+  label: GUITAR LESSONS
+  title: 'From theory to the fretboard: building your musical vocabulary.'
+  intro: >-
+    My lessons are about helping you develop real fluency on the guitar. Whether
+    you're stuck between technique and theory, or you've got the chops but lack
+    the connection to what you're playing, we'll work together to build clarity.
 works:
+  label: MY WORKS
   title: Recordings & performances
   videos: Watch & listen
   releases: Music releases
 contact:
+  label: CONTACT ME
   title: Enquire about lessons
-  intro: Tell me about your playing, your goals and your preferred times. I’ll reply personally to discuss lesson format, rates and availability.
+  intro: >-
+    Tell me about your playing, your goals and your preferred times. I’ll reply
+    personally to discuss lesson format, rates and availability.
   formLabel: Lesson enquiry preview
   name:
     label: Name
