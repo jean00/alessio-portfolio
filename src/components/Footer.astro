@@ -7,18 +7,18 @@ const { settings } = Astro.props;
 ---
 
 <footer class="bg-inverse text-white">
-  <div class="shell flex flex-col items-center justify-between gap-5 py-7 text-center min-[52.01rem]:flex-row">
+  <div class="shell flex flex-row items-center justify-between gap-5 py-7 text-center">
     <div class="flex items-center gap-6">
       {settings.social.map(({ url, name, icon }) => {
         const Social = url ? 'a' : 'span';
         return (
           <Social href={url || undefined}>
-            {icon ? <img src={imageUrl(icon)} width="48" height="48" alt={name} /> : name}
+            {icon ? <img src={imageUrl(icon)} width="36" height="36" alt={name} /> : name}
           </Social>
         );
       })}
     </div>
-    <div class="font-mono text-sm/[1.57] font-bold">
+    <div class="font-mono text-xs/[1.57] font-bold wide:text-sm/[1.57]">
       {settings.location && <p>{settings.location}</p>}
       {settings.copyright && <p>{settings.copyright}</p>}
       <div class="flex flex-wrap items-center justify-center gap-[1ch]">
@@ -43,12 +43,5 @@ const { settings } = Astro.props;
         ))}
       </div>
     </div>
-    <a
-      class="flex items-center text-2xl/6 font-bold underline underline-offset-4 hover:text-accent-light"
-      href="#top"
-    >
-      {settings.back}
-      {settings.arrow && <img src={imageUrl(settings.arrow)} width="42" height="40" alt="" />}
-    </a>
   </div>
 </footer>
