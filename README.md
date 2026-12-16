@@ -9,6 +9,14 @@ Run `npm run format` to apply Prettier or `npm run format:check` to check format
 
 The homepage in [index.astro](src/pages/index.astro) combines [components](src/components/) inside [BaseLayout](src/layouts/BaseLayout.astro). Tailwind CSS 4 runs through its Vite plugin. Edit semantic `@theme` tokens in [global.css](src/styles/global.css) and reuse the [Astro UI primitives](src/components/ui/) for sections, labels, actions and form fields. The public page needs no React runtime. Fonts and Figma assets are served locally.
 
+## Manual GitHub Pages preview
+
+Push the [workflow](.github/workflows/deploy.yml) to the default branch. In **Settings → Pages**, choose **GitHub Actions** as the source. Under **Actions → Deploy portfolio to GitHub Pages**, select **Run workflow** on `main`. Pushes do not publish automatically.
+
+The preview at <https://jean00.github.io/alessio-portfolio/> is normally public. Use **Settings → Pages → Unpublish site** after the review. Private repositories require a plan that supports Pages.
+
+To test the subpath locally on macOS, run `PAGES_BUILD=true npm run build` followed by `PAGES_BUILD=true npm run preview` and open `/alessio-portfolio/`. A normal `npm run build` restores the root-based output.
+
 ## Editing content
 
 Keep the dev server on loopback. The local dashboard writes directly to this checkout without a login.

@@ -5,8 +5,12 @@ import keystatic from '@keystatic/astro';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
+const githubPages = process.env.PAGES_BUILD === 'true';
+
 export default defineConfig({
   output: 'static',
+  site: githubPages ? 'https://jean00.github.io' : undefined,
+  base: githubPages ? '/alessio-portfolio/' : '/',
   vite: {
     plugins: [tailwindcss()],
   },
