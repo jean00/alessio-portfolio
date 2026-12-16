@@ -44,9 +44,6 @@ const links = settings.nav.map(({ target, label }, index) => ({
           class="justify-self-start text-base/5.25 font-medium text-muted hover:underline hover:underline-offset-3"
           href={href}
         >
-          <span class="block text-right text-[10px]/4" aria-hidden="true">
-            {number}
-          </span>
           {label}
         </a>
       ))}
@@ -76,9 +73,6 @@ const links = settings.nav.map(({ target, label }, index) => ({
           href={href}
           class="flex items-baseline gap-4 border-b border-border py-5 font-serif text-2xl font-bold hover:text-accent"
         >
-          <span class="font-sans text-xs tracking-label text-accent" aria-hidden="true">
-            {number}
-          </span>
           {label}
         </a>
       ))}
